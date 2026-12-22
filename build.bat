@@ -1,13 +1,13 @@
 @ECHO OFF
 
-REM // make sure we can write to the file s2built.bin
-REM // also make a backup to s2built.prev.bin
-IF NOT EXIST s2built.bin goto LABLNOCOPY
-IF EXIST s2built.prev.bin del s2built.prev.bin
-IF EXIST s2built.prev.bin goto LABLNOCOPY
-move /Y s2built.bin s2built.prev.bin
-IF EXIST s2built.bin goto LABLERROR3
-REM IF EXIST s2built.prev.bin copy /Y s2built.prev.bin s2built.bin
+REM // make sure we can write to the file sonic.bin
+REM // also make a backup to sonic.prev.bin
+IF NOT EXIST sonic.bin goto LABLNOCOPY
+IF EXIST sonic.prev.bin del sonic.prev.bin
+IF EXIST sonic.prev.bin goto LABLNOCOPY
+move /Y sonic.bin sonic.prev.bin
+IF EXIST sonic.bin goto LABLERROR3
+REM IF EXIST sonic.prev.bin copy /Y sonic.prev.bin sonic.bin
 :LABLNOCOPY
 
 REM // delete some intermediate assembler output just in case
@@ -34,20 +34,20 @@ REM // if there were errors, there won't be any s2.p output
 IF NOT EXIST s2.p goto LABLERROR5
 
 REM // combine the assembler output into a rom
-IF EXIST s2.p "win32/s2p2bin" s2.p s2built.bin s2.h
+IF EXIST s2.p "win32/s2p2bin" s2.p sonic.bin s2.h
 
 REM // fix some pointers and things that are impossible to fix from the assembler without un-splitting their data
-IF EXIST s2built.bin "win32/fixpointer" s2.h s2built.bin
+IF EXIST sonic.bin "win32/fixpointer" s2.h sonic.bin
 
 REM REM // fix the rom header (checksum)
-IF EXIST s2built.bin "win32/fixheader" s2built.bin
+IF EXIST sonic.bin "win32/fixheader" sonic.bin
 
 REM // if there were errors/warnings, a log file is produced
 IF EXIST s2.log goto LABLERROR4
 
 
 REM // done -- pause if we seem to have failed, then exit
-IF EXIST s2built.bin exit /b
+IF EXIST sonic.bin exit /b
 
 pause
 
@@ -69,7 +69,7 @@ pause
 exit /b
 
 :LABLERROR3
-echo Failed to build because write access to s2built.bin was denied.
+echo Failed to build because write access to sonic.bin was denied.
 pause
 
 exit /b
