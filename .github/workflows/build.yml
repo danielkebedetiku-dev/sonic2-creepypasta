@@ -1,0 +1,12 @@
+name: Build ROM
+on: [push]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: .\build.bat
+      - uses: actions/upload-artifact@v4
+        with:
+          name: s2built-rom
+          path: s2built.bin
